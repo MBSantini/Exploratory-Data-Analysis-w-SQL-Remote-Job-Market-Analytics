@@ -2,7 +2,7 @@
 
 ![Project overview](Images/1_1_Project1_EDA.png)
 
-This project explores remote job postings for Data Engineers with SQL. It shows which skills employers request most, which skills pay the most, which skills balance pay and demand, how the top skills rank month by month, and how many jobs are posted each month. All queries run on DuckDB and MotherDuck.
+This project explores remote job postings for Data Engineers with SQL. It shows which skills employers request most, which skills pay the most, which skills balance pay and demand, how the top skills rank month by month, and how many jobs are posted each month. All queries run in DuckDB, against the shared data_jobs database hosted on MotherDuck.
 
 The project demonstrates my ability to **write SQL analysis across tables: joining tables, aggregating results, handling missing data, designing a custom score, ranking skills with window functions, tracking monthly trends with date grouping, and turning query results into business findings**.
 
@@ -59,7 +59,7 @@ Each query takes one of the questions above and applies it to Data Engineer post
 
 ## 📌 How to Reproduce
 
-1. Install DuckDB version 2.0.1, the version used in this project. Create a free [MotherDuck](https://motherduck.com) account.
+1. Install DuckDB version 2.0.1, the version used in this project. Create a free [MotherDuck](https://motherduck.com) account, which is required to read the shared data.
 2. Open `duckdb` in the terminal and attach the shared database for your region. Run only the line that matches it:
 
    ```sql
