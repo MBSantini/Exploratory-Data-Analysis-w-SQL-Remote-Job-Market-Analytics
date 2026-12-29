@@ -50,6 +50,7 @@ Each query takes one of the questions above and applies it to Data Engineer post
 - Data Model: Star schema with fact, dimension and bridge tables
 - Development: VS Code for SQL editing and the terminal for the DuckDB CLI
 - Version Control: Git/GitHub for versioned SQL scripts
+- Charts: generated with Claude from the query results. The analysis and conclusions are my own
 
 ## 📌 Data Source
 
@@ -81,8 +82,6 @@ Each query takes one of the questions above and applies it to Data Engineer post
 
    Then run `USE data_jobs;`. The database has the four tables that the queries use: `job_postings_fact`, `company_dim`, `skills_dim` and `skills_job_dim`.
 3. Run queries 01 to 05, in the order listed in Main Queries. Each file shows its expected output in its comments.
-
-The charts in `Images/` were generated with Claude from the results of these queries. The analysis and conclusions are my own.
 
 ## 📌 Repository Structure
 
