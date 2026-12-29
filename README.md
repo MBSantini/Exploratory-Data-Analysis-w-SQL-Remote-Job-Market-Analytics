@@ -162,9 +162,9 @@ The monthly total falls sharply in September and October 2024 (1,926 to 1,113 to
 ## 📌 SQL Skills Demonstrated
 
 - **Query design:** multi-table `INNER JOIN`, filtering with `WHERE`, sorting with `ORDER BY`, limiting with `LIMIT`
-- **CTE:** `WITH` to split a query into named steps 
+- **CTE:** `WITH` to split a query into named steps
 - **Window functions:** `ROW_NUMBER() OVER (PARTITION BY month ORDER BY count DESC)` to rank skills within each month
-- **Subqueries:** filtering a window function result in an outer query, because window functions cannot go in `WHERE` 
+- **Subqueries:** filtering a window function result in an outer query, because window functions cannot go in `WHERE`
 - **Aggregations:** `COUNT`, `COUNT(DISTINCT)`, `MEDIAN`, `ROUND`, `LN`
 - **Dates:** `DATE_TRUNC('month', ...)` to group postings by month
 - **Grouping:** `GROUP BY` with `HAVING` to filter on aggregated values
