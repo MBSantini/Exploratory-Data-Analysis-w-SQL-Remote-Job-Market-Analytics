@@ -2,9 +2,9 @@
 
 ![Project overview](Images/1_1_Project1_EDA.png)
 
-This project explores remote job postings for Data Engineers with SQL. It shows which skills employers request most, which skills pay the most, and which skills balance pay and demand. All queries run on DuckDB and MotherDuck.
+This project explores remote job postings for Data Engineers with SQL. It shows which skills employers request most, which skills pay the most, which skills balance pay and demand, how the top skills rank month by month, and how many jobs are posted each month. All queries run on DuckDB and MotherDuck.
 
-The project demonstrates my ability to **write SQL analysis across tables: joining tables, aggregating results, handling missing data, designing a custom score, and turning query results into business findings**.
+The project demonstrates my ability to **write SQL analysis across tables: joining tables, aggregating results, handling missing data, designing a custom score, ranking skills with window functions, tracking monthly trends with date grouping, and turning query results into business findings**.
 
 ## 📌 Executive Summary (For Hiring Managers)
 
@@ -12,7 +12,7 @@ The project demonstrates my ability to **write SQL analysis across tables: joini
 - **Period:** January 2023 to June 2025 (30 months)
 - **Data modeling:** a postings fact table joined to company, skill and bridge tables
 - **Analytics:** demand ranking, salary ranking, a combined salary-and-demand score, the monthly ranking of skills, and monthly job demand
-- **Outcomes:** findings on the most requested and best-paid skills, documented with each query
+- **Outcomes:** findings on the most requested and best-paid skills, how the top skills rank over time, and how monthly demand changes, documented with each query
 
 ### Main Queries
 
@@ -53,18 +53,25 @@ Each query takes one of the questions above and applies it to Data Engineer post
 
 ## 📌 Data Source
 
-- Source: [Dataset (Hugging Face)](https://huggingface.co/datasets/lukebarousse/data_jobs)
+- Source: `data_jobs`, the MotherDuck database shared in Luke Barousse's [SQL for Data Engineering course](https://github.com/lukebarousse/SQL_Data_Engineering_Course). It already has the four tables used here
 - Downloaded: 21/12/2026
-- License: Apache-2.0, as listed on the Hugging Face dataset card
+- Related dataset: [data_jobs on Hugging Face](https://huggingface.co/datasets/lukebarousse/data_jobs) (Apache-2.0). It is a single flat table, so the queries do not run on it directly
 
 ## 📌 How to Reproduce
 
-1. Get the dataset from the Source link above.
-2. Load its four tables into DuckDB or MotherDuck, with these names: `job_postings_fact`, `company_dim`, `skills_dim` and `skills_job_dim`. The queries use these names.
-3. Create a Python environment in the project folder, and install the pinned packages from `requirements.txt`. The queries need only DuckDB, but the charts need the other packages.
-4. Run queries 01 to 06, in the order listed in Main Queries. Each file shows its expected output in its comments.
+1. Install the DuckDB CLI and create a free [MotherDuck](https://motherduck.com) account.
+2. Open `duckdb` in the terminal and attach the shared database:
 
-The charts in `Images/` were generated with Claude, from my SQL results. No script in this folder regenerates them yet.
+   ```sql
+   ATTACH 'md:_share/data_jobs/87603155-cdc7-4c80-85ad-3a6b0d760d93';
+   USE data_jobs;
+   ```
+
+   It has the four tables that the queries use: `job_postings_fact`, `company_dim`, `skills_dim` and `skills_job_dim`.
+3. Create a Python environment in the project folder, and install the pinned packages from `requirements.txt`. The queries need only DuckDB, but the charts need the other packages.
+4. Run queries 01 to 05, in the order listed in Main Queries. Each file shows its expected output in its comments.
+
+The charts in `Images/` were generated with Claude, from my SQL results.
 
 ## 📌 Repository Structure
 
@@ -76,6 +83,7 @@ EDA/
 ├── 04_skill_ranking_trend.sql        monthly ranking of the top skills
 ├── 05_monthly_job_demand.sql         total remote Data Engineer postings per month
 ├── Images/                           images used in this README
+├── requirements.txt                  pinned Python packages
 └── README.md
 ```
 
@@ -89,8 +97,8 @@ All queries are in this folder. Each one answers one of the business questions i
 - Terraform has the highest median salary ($184K) among postings with a salary, with 193 of them
 - Airflow ($150K, 386 postings) and Kubernetes ($150.5K, 147 postings) pay less than Terraform. Airflow has twice as many postings as Terraform (386 vs 193)
 - Python ($135K) and SQL ($130K) pay less than the top skills, but they have the most postings with a salary
-- Rust and Golang drop out of the salary ranking because they fall below the minimum of 100 postings with a salary: only 23 and 39 of their postings disclose one
-- Monthly remote Data Engineer postings fall from 1,113 in September 2024 to 397 in October 2024, and stay between 338 and 742 until June 2025
+- The minimum of 100 postings with a salary removes Rust (23) and the `golang` label (39) from the salary ranking. The same language also appears as `go`, which stays in it ($140K, 113 postings)
+- Monthly remote Data Engineer postings fall from 1,926 in August 2024 to 1,113 in September and 397 in October, and stay between 338 and 742 until June 2025
 
 #### [Top Demanded Skills](01_top_demanded_skills.sql)
 
@@ -102,7 +110,7 @@ SQL and Python lead, with about 29,000 postings each, roughly 60% more than AWS 
 
 ![Median salary vs number of postings with salary](Images/1_5_Salary_vs_Demand.png)
 
-Terraform pays the most, but has few postings. Python and SQL have the most postings with a salary, but their medians sit at the bottom of the top 25 ($135K and $130K). The 100-posting minimum removes Rust and Golang. By median, Rust ($210K) would rank first, and Golang ($184K) would tie with Terraform for second.
+Terraform pays the most, but only 193 of its postings disclose a salary. Python and SQL have the most postings with a salary, but not the highest medians: Python sits mid-table in the top 25 ($135K, tied with five other skills), and SQL ties for the lowest ($130K). The 100-posting minimum removes Rust and the `golang` label. By median, Rust ($210K) would rank first, and `golang` ($184K) would tie with Terraform for second. The `go` label, for the same language, stays in the ranking with $140K.
 
 #### [Optimal Skills](03_optimal_skills.sql)
 
@@ -110,16 +118,18 @@ Terraform pays the most, but has few postings. Python and SQL have the most post
 |---|---|---|---|---|
 | 1 | Terraform | $184,000 | 193 | 0.97 |
 | 2 | Python | $135,000 | 1,133 | 0.95 |
-| 3 | SQL | $130,000 | 1,128 | 0.91 |
-| 4 | AWS | $137,320 | 783 | 0.91 |
+| 3 | AWS | $137,320 | 783 | 0.91 |
+| 4 | SQL | $130,000 | 1,128 | 0.91 |
 | 5 | Airflow | $150,000 | 386 | 0.89 |
 | 6 | Spark | $140,000 | 503 | 0.87 |
-| 7 | Kafka | $145,000 | 292 | 0.82 |
-| 8 | Snowflake | $135,500 | 438 | 0.82 |
+| 7 | Snowflake | $135,500 | 438 | 0.82 |
+| 8 | Kafka | $145,000 | 292 | 0.82 |
 | 9 | Azure | $128,000 | 475 | 0.79 |
 | 10 | Java | $135,000 | 303 | 0.77 |
 
-Terraform ranks first because it combines the highest median with a solid number of postings. Python and SQL rank high on volume, not on salary. Azure has more postings than Kafka but a lower median, so it ranks below it.
+Score = median salary × LN(postings with salary) / 1,000,000. Skills with the same rounded score are ordered by the unrounded value.
+
+Terraform ranks first because its median is far above the others, even with only 193 postings with a salary. Python and SQL rank high on volume, not on salary. Azure has more postings than Kafka but a lower median, so it ranks below it.
 
 #### [Monthly Skill Ranking](04_skill_ranking_trend.sql)
 
@@ -129,7 +139,7 @@ The heatmap shows the top 10 skills for each month, from 2023-01 to 2025-06. The
 
 - SQL and Python are in the top 2 in all 30 months. SQL is rank 1 in 21 months and Python in 9
 - AWS, Azure, Spark and Airflow stay in the top 10 in all 30 months
-- GCP enters the top 10 in July 2023. Scala leaves after September 2024, Kafka after February 2025 and Java after March 2025
+- GCP first enters the top 10 in August 2023, then leaves and returns several times. Scala leaves after September 2024, Kafka after February 2025 and Java after March 2025
 
 Rank shows position, not market size. A skill can keep rank 1 while the total number of postings falls. See the monthly total below.
 
@@ -137,25 +147,26 @@ Rank shows position, not market size. A skill can keep rank 1 while the total nu
 
 ![Remote Data Engineer postings per month](Images/1_6_Monthly_Demand.png)
 
-The monthly total falls sharply in October 2024 and stays much lower through June 2025. Compare a skill's count in query 04 with this total before concluding that its demand dropped.
+The monthly total falls sharply in September and October 2024 (1,926 to 1,113 to 397) and stays much lower through June 2025. Compare a skill's count in query 04 with this total before concluding that its demand dropped.
 
 ## 📌 Limitations
 
 - **Small salary base.** Only 1,576 of 43,853 remote postings (3.6%) disclose a salary. The medians in queries 02 and 03 come from employers who chose to share pay, so they may not represent all postings.
 - **Partial 2025.** The data covers January 2023 to June 2025. 2025 has six months, so do not compare it with full years.
-- **Unexplained drop.** Postings fall from about 1,100 to about 400 in October 2024. The cause is not investigated.
-- **Score is for ranking.** The score in query 03 (median × LN(demand)) orders skills. Its values have no unit.
+- **Unexplained drop.** Postings fall from about 1,900 in August 2024 to about 1,100 in September and about 400 in October. The cause is not investigated.
+- **Score is for ranking.** The score in query 03 (median × LN(demand) / 1,000,000) orders skills. Its values have no unit.
 - **Ties.** Where skills tie, `ROW_NUMBER` picks one arbitrarily. Their order can change between runs.
-- **Remote flag.** Remote means `job_work_from_home = TRUE`. Postings labeled `job_location = 'Anywhere'` without this flag are not counted, 37 postings are not counted.
+- **Duplicate label.** The data has both `go` and `golang` for the same language. The queries count them as separate skills.
+- **Remote flag.** Remote means `job_work_from_home = TRUE`. The 37 postings labeled `job_location = 'Anywhere'` without this flag are not counted.
 
 ## 📌 SQL Skills Demonstrated
 
 - **Query design:** multi-table `INNER JOIN`, filtering with `WHERE`, sorting with `ORDER BY`, limiting with `LIMIT`
-- **Common table expressions:** `WITH` to split a query into named steps (query 04)
-- **Window functions:** `ROW_NUMBER() OVER (PARTITION BY month ORDER BY count DESC)` to rank skills within each month (query 04)
-- **Subqueries:** filtering a window function result in an outer query, because window functions cannot go in `WHERE` (query 04)
+- **CTE:** `WITH` to split a query into named steps 
+- **Window functions:** `ROW_NUMBER() OVER (PARTITION BY month ORDER BY count DESC)` to rank skills within each month
+- **Subqueries:** filtering a window function result in an outer query, because window functions cannot go in `WHERE` 
 - **Aggregations:** `COUNT`, `COUNT(DISTINCT)`, `MEDIAN`, `ROUND`, `LN`
-- **Dates:** `DATE_TRUNC('month', ...)` to group postings by month (queries 04 and 05)
+- **Dates:** `DATE_TRUNC('month', ...)` to group postings by month
 - **Grouping:** `GROUP BY` with `HAVING` to filter on aggregated values
 - **Missing values:** `IS NOT NULL` for salary, and `IS TRUE` for boolean columns
 - **Readability:** column aliases, and comments that give each query's question, results, highlights and takeaways

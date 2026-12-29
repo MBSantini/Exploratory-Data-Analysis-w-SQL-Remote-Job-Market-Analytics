@@ -8,6 +8,7 @@ Question: How many remote Data Engineer jobs were posted each month?
 - Why? Gives the total number of postings each month. Compare the skill counts from 04 with this total, to tell a drop in one skill from a drop in the whole market.
 */
 
+
 SELECT
     DATE_TRUNC('month', job_posted_date) AS month,
     COUNT(DISTINCT job_id) AS demand_remote_count
@@ -20,6 +21,7 @@ GROUP BY
     DATE_TRUNC('month', job_posted_date)
 ORDER BY
     month ASC; 
+
 
 /*
 Highlights:

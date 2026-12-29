@@ -9,6 +9,7 @@ Question: How does the monthly ranking of the top skills for Data Engineers chan
 - Why? Shows which skills stay in the top 10 each month and which enter or leave. This helps see which skills are gaining or losing rank.
 */
 
+
 WITH skill_count AS(
     SELECT 
         sd.skills,
@@ -45,6 +46,7 @@ WHERE
 ORDER BY
     month ASC,
     skill_rank ASC;
+
 
 /*
 Highlights:

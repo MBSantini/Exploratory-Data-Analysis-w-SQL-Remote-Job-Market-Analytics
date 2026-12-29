@@ -10,7 +10,6 @@ Question: What are the top paying skills for Data Engineers?
 */
 
 
-
 SELECT 
     sd.skills,
     ROUND(MEDIAN(jpf.salary_year_avg), 2) AS median_salary,
@@ -32,6 +31,7 @@ HAVING
 ORDER BY 
     median_salary DESC
 LIMIT 25;
+
 
 /*
 Highlights:

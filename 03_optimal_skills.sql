@@ -9,6 +9,8 @@ Question: Which skills offer the best balance between high salary and high deman
 - Why? Median salary alone favors niche skills with few postings, and demand alone favors skills that pay less. The score combines both.
 - Why LN? The natural log reduces the weight of very large demand counts, so Python (1,133 postings) does not dominate by volume alone. Dividing by 1,000,000 only scales the score to a readable size.
 */
+
+
 SELECT 
     sd.skills,
     ROUND(MEDIAN(jpf.salary_year_avg), 1) AS median_salary,
@@ -32,6 +34,7 @@ HAVING
 ORDER BY 
     optimal_skills DESC
 LIMIT 10;
+
 
 /*
 Highlights:
