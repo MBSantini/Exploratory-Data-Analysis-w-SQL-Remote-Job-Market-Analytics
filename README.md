@@ -8,7 +8,7 @@ The project demonstrates my ability to **write SQL analysis across tables: joini
 
 ## 📌 Executive Summary (For Hiring Managers)
 
-- **Project scope:** remote Data Engineer job postings, to show which skills to learn next
+- **Project scope:** Built 5 analytical queries that answer key questions about the remote data engineer job market
 - **Period:** January 2023 to June 2025 (30 months)
 - **Data modeling:** a postings fact table joined to company, skill and bridge tables
 - **Analytics:** demand ranking, salary ranking, a combined salary-and-demand score, the monthly ranking of skills, and monthly job demand
