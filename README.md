@@ -59,7 +59,7 @@ Each query takes one of the questions above and applies it to Data Engineer post
 
 ## 📌 How to Reproduce
 
-1. Install the DuckDB CLI and create a free [MotherDuck](https://motherduck.com) account.
+1. Install DuckDB version 2.0.1, the version used in this project. Create a free [MotherDuck](https://motherduck.com) account.
 2. Open `duckdb` in the terminal and attach the shared database for your region. Run only the line that matches it:
 
    ```sql
@@ -80,8 +80,7 @@ Each query takes one of the questions above and applies it to Data Engineer post
    ```
 
    Then run `USE data_jobs;`. The database has the four tables that the queries use: `job_postings_fact`, `company_dim`, `skills_dim` and `skills_job_dim`.
-3. Install the pinned version of DuckDB from `requirements.txt`, for example with `pip install -r requirements.txt`. The queries need only DuckDB.
-4. Run queries 01 to 05, in the order listed in Main Queries. Each file shows its expected output in its comments.
+3. Run queries 01 to 05, in the order listed in Main Queries. Each file shows its expected output in its comments.
 
 The charts in `Images/` were generated with Claude, from my SQL results.
 
@@ -95,7 +94,6 @@ EDA/
 ├── 04_skill_ranking_trend.sql        monthly ranking of the top skills
 ├── 05_monthly_job_demand.sql         total remote Data Engineer postings per month
 ├── Images/                           images used in this README
-├── requirements.txt                  pinned Python packages
 └── README.md
 ```
 
