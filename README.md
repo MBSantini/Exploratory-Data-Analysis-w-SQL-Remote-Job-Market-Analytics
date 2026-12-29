@@ -68,7 +68,7 @@ Each query takes one of the questions above and applies it to Data Engineer post
    ```
 
    It has the four tables that the queries use: `job_postings_fact`, `company_dim`, `skills_dim` and `skills_job_dim`.
-3. Create a Python environment in the project folder, and install the pinned packages from `requirements.txt`. The queries need only DuckDB, but the charts need the other packages.
+3. Install the pinned version of DuckDB from `requirements.txt`, for example with `pip install -r requirements.txt`. The queries need only DuckDB.
 4. Run queries 01 to 05, in the order listed in Main Queries. Each file shows its expected output in its comments.
 
 The charts in `Images/` were generated with Claude, from my SQL results.
