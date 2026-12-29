@@ -82,12 +82,11 @@ Each query takes one of the questions above and applies it to Data Engineer post
    Then run `USE data_jobs;`. The database has the four tables that the queries use: `job_postings_fact`, `company_dim`, `skills_dim` and `skills_job_dim`.
 3. Run queries 01 to 05, in the order listed in Main Queries. Each file shows its expected output in its comments.
 
-The charts in `Images/` were generated with Claude, from my SQL results.
+The charts in `Images/` were generated with Claude from the results of these queries. The analysis and conclusions are my own.
 
 ## 📌 Repository Structure
 
 ```
-EDA/
 ├── 01_top_demanded_skills.sql        top 10 skills by remote postings
 ├── 02_top_paying_skills.sql          top 25 skills by median salary
 ├── 03_optimal_skills.sql             top 10 skills by salary and demand score
