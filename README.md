@@ -60,14 +60,26 @@ Each query takes one of the questions above and applies it to Data Engineer post
 ## 📌 How to Reproduce
 
 1. Install the DuckDB CLI and create a free [MotherDuck](https://motherduck.com) account.
-2. Open `duckdb` in the terminal and attach the shared database:
+2. Open `duckdb` in the terminal and attach the shared database for your region. Run only the line that matches it:
 
    ```sql
-   ATTACH 'md:_share/data_jobs/87603155-cdc7-4c80-85ad-3a6b0d760d93';
-   USE data_jobs;
+   -- us-east-1 or eu-central-1
+   ATTACH 'md:_share/data_jobs/87603155-cdc7-4c80-85ad-3a6b0d760d93' AS data_jobs;
+   -- us-west-2
+   ATTACH 'md:_share/data_jobs/a94f9b8a-2b8a-473f-bb86-de09552f052d' AS data_jobs;
+   -- eu-west-1
+   ATTACH 'md:_share/data_jobs/058ad1f4-939b-4998-95e1-0df8f8644f3c' AS data_jobs;
+   -- ap-northeast-1
+   ATTACH 'md:_share/data_jobs/bfebcfd1-016a-4f13-87b1-e6cb852eda98' AS data_jobs;
+   -- ap-southeast-2
+   ATTACH 'md:_share/data_jobs/dddd85e6-ba93-40d0-8649-bc91194f0afe' AS data_jobs;
+   -- eastus (Azure)
+   ATTACH 'md:_share/data_jobs/cc8454c8-5dd6-4034-bdef-057a855c3877' AS data_jobs;
+   -- uksouth (Azure)
+   ATTACH 'md:_share/data_jobs/be5e4b1c-eaa8-4600-a051-b382c9ad8c11' AS data_jobs;
    ```
 
-   It has the four tables that the queries use: `job_postings_fact`, `company_dim`, `skills_dim` and `skills_job_dim`.
+   Then run `USE data_jobs;`. The database has the four tables that the queries use: `job_postings_fact`, `company_dim`, `skills_dim` and `skills_job_dim`.
 3. Install the pinned version of DuckDB from `requirements.txt`, for example with `pip install -r requirements.txt`. The queries need only DuckDB.
 4. Run queries 01 to 05, in the order listed in Main Queries. Each file shows its expected output in its comments.
 
